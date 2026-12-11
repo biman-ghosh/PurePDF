@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remove PDF &amp; Photo EXIF/GPS Metadata Offline | SiloPDF</title>
+  <meta name="description" content="Strip hidden PDF author/XMP tags and photo EXIF/GPS location data automatically 100% offline on Android before sharing sensitive documents." />
+  <link rel="canonical" href="https://silopdf.app/strip-pdf-photo-metadata.html" />
+  <meta property="og:title" content="Remove PDF &amp; Photo EXIF/GPS Metadata Offline | SiloPDF" />
+  <meta property="og:description" content="Strip hidden PDF author/XMP tags and photo EXIF/GPS location data automatically 100% offline on Android before sharing sensitive documents." />
+  <meta property="og:url" content="https://silopdf.app/strip-pdf-photo-metadata.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SiloPDF" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Remove PDF &amp; Photo EXIF/GPS Metadata Offline | SiloPDF" />
+  <meta name="twitter:description" content="Strip hidden PDF author/XMP tags and photo EXIF/GPS location data automatically 100% offline on Android before sharing sensitive documents." />
+  <meta name="theme-color" content="#1E40AF" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='26' fill='%231E40AF'/%3E%3Cpath fill='%233B82F6' d='M28,44 A26,26 0 0,1 80,44 L80,82 Q80,88 74,88 L34,88 Q28,88 28,82 Z'/%3E%3Cpath fill='none' stroke='%2393C5FD' stroke-width='3.2' stroke-linecap='round' d='M35,43 A19,19 0 0,1 73,43'/%3E%3Cpath fill='%23FFFFFF' d='M40,40 L60,40 L71,51 L71,79 Q71,82 68,82 L40,82 Q37,82 37,79 L37,43 Q37,40 40,40 Z'/%3E%3Cpath fill='%2393C5FD' d='M60,40 L60,49 Q60,51 62,51 L71,51 Z'/%3E%3Crect x='43' y='57' width='22' height='3.6' rx='1.8' fill='%2393C5FD'/%3E%3Crect x='43' y='65' width='16' height='3.6' rx='1.8' fill='%233B82F6'/%3E%3C/svg%3E" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "SiloPDF",
+        "operatingSystem": "Android",
+        "applicationCategory": "UtilitiesApplication",
+        "url": "https://silopdf.app/",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.purepdf.toolkit",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "SiloPDF",
+            "item": "https://silopdf.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Remove PDF & Photo EXIF/GPS Metadata Offline",
+            "item": "https://silopdf.app/strip-pdf-photo-metadata.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What hidden metadata does SiloPDF remove from PDFs and photos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SiloPDF automatically strips hidden PDF author tags, creator software info, and XMP metadata, as well as photo EXIF camera data and GPS location coordinates before saving."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an internet connection to strip metadata in SiloPDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Metadata stripping happens 100% locally on your Android device—even in Airplane Mode—with zero cloud uploads and zero accounts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does SiloPDF strip metadata from my files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SiloPDF removes hidden metadata automatically whenever you process and save a PDF or photo—such as compressing, resizing, watermarking, signing, or converting IDs to PDF—before saving to Downloads/SiloPDF."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I also add KYC watermarks or password-protect my PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can combine automatic metadata stripping with diagonal FOR KYC ONLY or CONFIDENTIAL watermarks, password encryption, and exact-KB compression offline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is SiloPDF free to use for metadata removal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. SiloPDF is 100% free to use (ad-supported) with no subscriptions, no paywalls, and no sign-up required."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #F8FAFC; --surface: #FFFFFF; --surface-soft: #F1F5F9; --sapphire: #1E40AF; --sapphire-dark: #1E3A8A;
+      --cobalt: #3B82F6; --cobalt-tint: #EFF6FF; --emerald: #059669; --ink: #1E293B; --slate-body: #475569;
+      --muted: #64748B; --border: #E2E8F0; --radius: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 12px 32px -12px rgba(30, 64, 175, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: linear-gradient(to right, rgba(226, 232, 240, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(226, 232, 240, 0.35) 1px, transparent 1px);
+      background-size: 36px 36px; color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(248, 250, 252, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--ink); }
+    .brand-svg { display: block; flex-shrink: 0; border-radius: 9px; box-shadow: var(--shadow-sm); }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-link { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600; transition: color 0.15s ease; }
+    .nav-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--sapphire); color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; padding: 10px 16px; border-radius: 12px; box-shadow: var(--shadow-sm); transition: background-color 0.15s ease, transform 0.15s ease; white-space: nowrap; }
+    @media (hover: hover) and (pointer: fine) {
+      .nav-link:hover { color: var(--sapphire); }
+      .nav-cta:hover { background: var(--sapphire-dark); transform: translateY(-1px); }
+      .btn-play:hover { background: var(--sapphire-dark); transform: translateY(-1px); }
+      .btn-outline:hover { border-color: var(--cobalt); color: var(--sapphire); }
+      .qr-frame-link:hover { border-color: var(--cobalt); box-shadow: var(--shadow-sm); }
+      .feature-card:hover { border-color: #CBD5E1; box-shadow: var(--shadow-md); }
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sapphire); margin-bottom: 14px; }
+    .eyebrow-mark { width: 6px; height: 6px; background: var(--sapphire); border-radius: 1.5px; flex-shrink: 0; }
+    .hero { padding: 52px 0 42px; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; }
+    .hero h1 { margin: 0 0 16px; font-size: clamp(32px, 4.4vw, 46px); line-height: 1.12; letter-spacing: -0.03em; color: var(--ink); font-weight: 800; }
+    .hero-sub { margin: 0 0 26px; font-size: 17px; line-height: 1.6; color: var(--slate-body); max-width: 600px; }
+    .cta-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .btn-play { display: inline-flex; align-items: center; gap: 10px; background: var(--sapphire); color: #FFFFFF; text-decoration: none; padding: 13px 22px; border-radius: 14px; font-weight: 700; box-shadow: var(--shadow-md); transition: background-color 0.15s ease, transform 0.15s ease; }
+    .btn-play-text { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+    .btn-play-kicker { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.9; }
+    .btn-play-title { font-size: 15.5px; font-weight: 800; }
+    .btn-outline { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--border); text-decoration: none; padding: 14px 20px; border-radius: 14px; font-size: 14.5px; font-weight: 700; box-shadow: var(--shadow-sm); transition: border-color 0.15s ease, color 0.15s ease; }
+    .trust-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; border-top: 1px solid var(--border); padding-top: 20px; margin-top: 28px; }
+    .trust-item { display: inline-flex; align-items: center; gap: 8px; color: var(--slate-body); font-size: 13px; font-weight: 500; }
+    .trust-item svg { color: var(--emerald); flex-shrink: 0; }
+    .qr-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-md); text-align: center; }
+    .qr-card-header { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; }
+    .qr-card-title { font-size: 15px; font-weight: 800; color: var(--ink); }
+    .qr-frame-link { display: inline-flex; padding: 10px; background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; margin-bottom: 14px; text-decoration: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+    .qr-svg { display: block; width: 196px; height: 196px; }
+    .qr-svg-sm { width: 156px; height: 156px; }
+    .qr-caption { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .section { padding: 36px 0; }
+    .section-head { max-width: 680px; margin: 0 auto 28px; text-align: center; }
+    .section-head h2 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 32px); line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); font-weight: 800; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 15.5px; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-sm); }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 9px; background: var(--sapphire); color: #FFFFFF; font-size: 14px; font-weight: 800; margin-bottom: 10px; }
+    .step-card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; color: var(--ink); }
+    .step-card p { margin: 0; font-size: 14px; color: var(--slate-body); }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); transition: border-color 0.15s ease, box-shadow 0.15s ease; display: flex; flex-direction: column; gap: 8px; }
+    .feature-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--cobalt-tint); color: var(--sapphire); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+    .feature-card h3 { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+    .feature-card p { margin: 0; font-size: 14px; color: var(--slate-body); line-height: 1.55; }
+    .spec-line { margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--sapphire); letter-spacing: 0.01em; }
+    .faq-list { display: grid; gap: 14px; max-width: 860px; margin: 0 auto; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow-sm); }
+    .faq-item h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+    .faq-item p { margin: 0; font-size: 14px; color: var(--slate-body); line-height: 1.6; }
+    .download-banner { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px; box-shadow: var(--shadow-md); display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+    .download-copy { flex: 1 1 360px; }
+    .download-copy h2 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 28px); font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .download-copy p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+    .download-qr { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+    footer { margin-top: 48px; padding: 28px 0 40px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 18px; font-size: 13.5px; color: var(--muted); }
+    .footer-guides { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .footer-guides-label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+    .footer-guides a { color: var(--sapphire); text-decoration: none; font-weight: 600; }
+    .footer-guides a:hover { text-decoration: underline; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+    .footer-links a { color: var(--sapphire); text-decoration: none; font-weight: 600; }
+    .footer-links a:hover { text-decoration: underline; }
+    @media (max-width: 860px) { .hero-grid, .steps-grid { grid-template-columns: 1fr; } .nav-links { display: none; } .hero { padding: 32px 0 24px; } }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary Navigation">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-svg" viewBox="0 0 108 108" width="36" height="36" aria-hidden="true"><rect width="108" height="108" rx="26" fill="#1E40AF"/><path fill="#3B82F6" d="M28,44 A26,26 0 0,1 80,44 L80,82 Q80,88 74,88 L34,88 Q28,88 28,82 Z"/><path fill="none" stroke="#93C5FD" stroke-width="3.2" stroke-linecap="round" d="M35,43 A19,19 0 0,1 73,43"/><path fill="#FFFFFF" d="M40,40 L60,40 L71,51 L71,79 Q71,82 68,82 L40,82 Q37,82 37,79 L37,43 Q37,40 40,40 Z"/><path fill="#93C5FD" d="M60,40 L60,49 Q60,51 62,51 L71,51 Z"/><rect x="43" y="57" width="22" height="3.6" rx="1.8" fill="#93C5FD"/><rect x="43" y="65" width="16" height="3.6" rx="1.8" fill="#3B82F6"/></svg>
+        <span>SiloPDF</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#how-to">How It Works</a>
+        <a class="nav-link" href="#privacy-suite">Privacy Suite</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="index.html">All 12+ Tools</a>
+      </div>
+      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.purepdf.toolkit" target="_blank" rel="noopener noreferrer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.76 1.76 0 0 1-.41-1.136V2.95c0-.43.153-.83.41-1.136zm11.24 11.243l2.633 2.633-11.09 6.322 8.457-8.955zm3.695-1.057c.94.536.94 1.464 0 2l-1.918 1.093-2.942-2.943 2.942-2.942 1.918 1.092zm-12.152-9.012l11.09 6.322-2.633 2.633-8.457-8.955z"/></svg>
+        <span>Get SiloPDF</span>
+      </a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span>AUTOMATIC METADATA SANITIZER</span></div>
+          <h1>Remove PDF Author, XMP &amp; Photo EXIF/GPS Metadata Offline.</h1>
+          <p class="hero-sub">
+            Every photo you take embeds your exact GPS coordinates and phone model, and PDFs often carry hidden author names and edit history. SiloPDF automatically strips hidden PDF author/XMP tags and photo EXIF/GPS data 100% locally on Android before you share.
+          </p>
+          <div class="cta-group">
+            <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.purepdf.toolkit" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.76 1.76 0 0 1-.41-1.136V2.95c0-.43.153-.83.41-1.136zm11.24 11.243l2.633 2.633-11.09 6.322 8.457-8.955zm3.695-1.057c.94.536.94 1.464 0 2l-1.918 1.093-2.942-2.943 2.942-2.942 1.918 1.092zm-12.152-9.012l11.09 6.322-2.633 2.633-8.457-8.955z"/></svg>
+              <span class="btn-play-text"><span class="btn-play-kicker">Get it on</span><span class="btn-play-title">Google Play</span></span>
+            </a>
+            <a class="btn-outline" href="index.html#features">Explore All 12+ Tools</a>
+          </div>
+          <div class="trust-strip" aria-label="Offline Privacy Guarantees">
+            <span class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Works in Airplane Mode</span></span>
+            <span class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg><span>Zero Cloud Uploads</span></span>
+            <span class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Strips EXIF, GPS &amp; XMP</span></span>
+          </div>
+        </div>
+        <aside class="qr-card" aria-label="Install SiloPDF on Google Play">
+          <div class="qr-card-header">
+            <svg class="brand-svg" viewBox="0 0 108 108" width="36" height="36" aria-hidden="true"><rect width="108" height="108" rx="26" fill="#1E40AF"/><path fill="#3B82F6" d="M28,44 A26,26 0 0,1 80,44 L80,82 Q80,88 74,88 L34,88 Q28,88 28,82 Z"/><path fill="none" stroke="#93C5FD" stroke-width="3.2" stroke-linecap="round" d="M35,43 A19,19 0 0,1 73,43"/><path fill="#FFFFFF" d="M40,40 L60,40 L71,51 L71,79 Q71,82 68,82 L40,82 Q37,82 37,79 L37,43 Q37,40 40,40 Z"/><path fill="#93C5FD" d="M60,40 L60,49 Q60,51 62,51 L71,51 Z"/><rect x="43" y="57" width="22" height="3.6" rx="1.8" fill="#93C5FD"/><rect x="43" y="65" width="16" height="3.6" rx="1.8" fill="#3B82F6"/></svg>
+            <span class="qr-card-title">Install SiloPDF on Android</span>
+          </div>
+          <a class="qr-frame-link" href="https://play.google.com/store/apps/details?id=com.purepdf.toolkit" target="_blank" rel="noopener noreferrer" aria-label="Open SiloPDF on Google Play">
+            <svg class="qr-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 43 43" shape-rendering="crispEdges" role="img" aria-label="QR code to install SiloPDF on Google Play"><rect width="43" height="43" fill="#FFFFFF"/><path d="M3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM11,3h1v1h-1zM13,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM19,3h1v1h-1zM21,3h1v1h-1zM22,3h1v1h-1zM25,3h1v1h-1zM27,3h1v1h-1zM30,3h1v1h-1zM31,3h1v1h-1zM33,3h1v1h-1zM34,3h1v1h-1zM35,3h1v1h-1zM36,3h1v1h-1zM37,3h1v1h-1zM38,3h1v1h-1zM39,3h1v1h-1zM3,4h1v1h-1zM9,4h1v1h-1zM12,4h1v1h-1zM14,4h1v1h-1zM20,4h1v1h-1zM21,4h1v1h-1zM23,4h1v1h-1zM24,4h1v1h-1zM33,4h1v1h-1zM39,4h1v1h-1zM3,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM9,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM15,5h1v1h-1zM16,5h1v1h-1zM17,5h1v1h-1zM20,5h1v1h-1zM21,5h1v1h-1zM22,5h1v1h-1zM23,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM29,5h1v1h-1zM33,5h1v1h-1zM35,5h1v1h-1zM36,5h1v1h-1zM37,5h1v1h-1zM39,5h1v1h-1zM3,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM11,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM17,6h1v1h-1zM18,6h1v1h-1zM19,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM29,6h1v1h-1zM31,6h1v1h-1zM33,6h1v1h-1zM35,6h1v1h-1zM36,6h1v1h-1zM37,6h1v1h-1zM39,6h1v1h-1zM3,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM9,7h1v1h-1zM11,7h1v1h-1zM12,7h1v1h-1zM15,7h1v1h-1zM16,7h1v1h-1zM17,7h1v1h-1zM21,7h1v1h-1zM24,7h1v1h-1zM25,7h1v1h-1zM26,7h1v1h-1zM28,7h1v1h-1zM29,7h1v1h-1zM30,7h1v1h-1zM31,7h1v1h-1zM33,7h1v1h-1zM35,7h1v1h-1zM36,7h1v1h-1zM37,7h1v1h-1zM39,7h1v1h-1zM3,8h1v1h-1zM9,8h1v1h-1zM11,8h1v1h-1zM12,8h1v1h-1zM13,8h1v1h-1zM14,8h1v1h-1zM15,8h1v1h-1zM17,8h1v1h-1zM18,8h1v1h-1zM19,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM23,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM28,8h1v1h-1zM31,8h1v1h-1zM33,8h1v1h-1zM39,8h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM11,9h1v1h-1zM13,9h1v1h-1zM15,9h1v1h-1zM17,9h1v1h-1zM19,9h1v1h-1zM21,9h1v1h-1zM23,9h1v1h-1zM25,9h1v1h-1zM27,9h1v1h-1zM29,9h1v1h-1zM31,9h1v1h-1zM33,9h1v1h-1zM34,9h1v1h-1zM35,9h1v1h-1zM36,9h1v1h-1zM37,9h1v1h-1zM38,9h1v1h-1zM39,9h1v1h-1zM11,10h1v1h-1zM12,10h1v1h-1zM13,10h1v1h-1zM14,10h1v1h-1zM15,10h1v1h-1zM16,10h1v1h-1zM20,10h1v1h-1zM21,10h1v1h-1zM25,10h1v1h-1zM27,10h1v1h-1zM3,11h1v1h-1zM7,11h1v1h-1zM9,11h1v1h-1zM10,11h1v1h-1zM11,11h1v1h-1zM14,11h1v1h-1zM15,11h1v1h-1zM18,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM25,11h1v1h-1zM26,11h1v1h-1zM27,11h1v1h-1zM30,11h1v1h-1zM32,11h1v1h-1zM33,11h1v1h-1zM34,11h1v1h-1zM35,11h1v1h-1zM36,11h1v1h-1zM39,11h1v1h-1zM3,12h1v1h-1zM5,12h1v1h-1zM7,12h1v1h-1zM8,12h1v1h-1zM10,12h1v1h-1zM11,12h1v1h-1zM13,12h1v1h-1zM14,12h1v1h-1zM16,12h1v1h-1zM19,12h1v1h-1zM20,12h1v1h-1zM22,12h1v1h-1zM23,12h1v1h-1zM28,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM32,12h1v1h-1zM35,12h1v1h-1zM36,12h1v1h-1zM38,12h1v1h-1zM3,13h1v1h-1zM5,13h1v1h-1zM6,13h1v1h-1zM9,13h1v1h-1zM10,13h1v1h-1zM11,13h1v1h-1zM12,13h1v1h-1zM14,13h1v1h-1zM16,13h1v1h-1zM17,13h1v1h-1zM19,13h1v1h-1zM21,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM28,13h1v1h-1zM29,13h1v1h-1zM30,13h1v1h-1zM31,13h1v1h-1zM32,13h1v1h-1zM36,13h1v1h-1zM37,13h1v1h-1zM3,14h1v1h-1zM5,14h1v1h-1zM7,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM13,14h1v1h-1zM15,14h1v1h-1zM17,14h1v1h-1zM20,14h1v1h-1zM21,14h1v1h-1zM24,14h1v1h-1zM25,14h1v1h-1zM27,14h1v1h-1zM29,14h1v1h-1zM32,14h1v1h-1zM36,14h1v1h-1zM37,14h1v1h-1zM38,14h1v1h-1zM3,15h1v1h-1zM7,15h1v1h-1zM8,15h1v1h-1zM9,15h1v1h-1zM10,15h1v1h-1zM13,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM16,15h1v1h-1zM17,15h1v1h-1zM18,15h1v1h-1zM19,15h1v1h-1zM20,15h1v1h-1zM22,15h1v1h-1zM24,15h1v1h-1zM25,15h1v1h-1zM26,15h1v1h-1zM27,15h1v1h-1zM32,15h1v1h-1zM33,15h1v1h-1zM36,15h1v1h-1zM37,15h1v1h-1zM38,15h1v1h-1zM39,15h1v1h-1zM3,16h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM12,16h1v1h-1zM13,16h1v1h-1zM14,16h1v1h-1zM16,16h1v1h-1zM18,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM26,16h1v1h-1zM27,16h1v1h-1zM29,16h1v1h-1zM30,16h1v1h-1zM31,16h1v1h-1zM35,16h1v1h-1zM36,16h1v1h-1zM3,17h1v1h-1zM4,17h1v1h-1zM6,17h1v1h-1zM9,17h1v1h-1zM10,17h1v1h-1zM12,17h1v1h-1zM13,17h1v1h-1zM16,17h1v1h-1zM18,17h1v1h-1zM19,17h1v1h-1zM21,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM28,17h1v1h-1zM29,17h1v1h-1zM30,17h1v1h-1zM34,17h1v1h-1zM35,17h1v1h-1zM36,17h1v1h-1zM37,17h1v1h-1zM3,18h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM16,18h1v1h-1zM18,18h1v1h-1zM24,18h1v1h-1zM26,18h1v1h-1zM27,18h1v1h-1zM29,18h1v1h-1zM34,18h1v1h-1zM35,18h1v1h-1zM37,18h1v1h-1zM3,19h1v1h-1zM7,19h1v1h-1zM9,19h1v1h-1zM11,19h1v1h-1zM13,19h1v1h-1zM14,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM17,19h1v1h-1zM18,19h1v1h-1zM19,19h1v1h-1zM22,19h1v1h-1zM23,19h1v1h-1zM26,19h1v1h-1zM27,19h1v1h-1zM32,19h1v1h-1zM33,19h1v1h-1zM36,19h1v1h-1zM37,19h1v1h-1zM3,20h1v1h-1zM5,20h1v1h-1zM8,20h1v1h-1zM10,20h1v1h-1zM12,20h1v1h-1zM15,20h1v1h-1zM16,20h1v1h-1zM17,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM24,20h1v1h-1zM25,20h1v1h-1zM27,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM31,20h1v1h-1zM32,20h1v1h-1zM35,20h1v1h-1zM36,20h1v1h-1zM37,20h1v1h-1zM38,20h1v1h-1zM4,21h1v1h-1zM5,21h1v1h-1zM6,21h1v1h-1zM7,21h1v1h-1zM9,21h1v1h-1zM10,21h1v1h-1zM11,21h1v1h-1zM12,21h1v1h-1zM15,21h1v1h-1zM18,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM22,21h1v1h-1zM26,21h1v1h-1zM29,21h1v1h-1zM30,21h1v1h-1zM31,21h1v1h-1zM33,21h1v1h-1zM35,21h1v1h-1zM37,21h1v1h-1zM4,22h1v1h-1zM10,22h1v1h-1zM12,22h1v1h-1zM13,22h1v1h-1zM14,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM24,22h1v1h-1zM26,22h1v1h-1zM27,22h1v1h-1zM30,22h1v1h-1zM32,22h1v1h-1zM34,22h1v1h-1zM35,22h1v1h-1zM37,22h1v1h-1zM38,22h1v1h-1zM3,23h1v1h-1zM4,23h1v1h-1zM5,23h1v1h-1zM6,23h1v1h-1zM7,23h1v1h-1zM9,23h1v1h-1zM10,23h1v1h-1zM13,23h1v1h-1zM14,23h1v1h-1zM20,23h1v1h-1zM24,23h1v1h-1zM25,23h1v1h-1zM27,23h1v1h-1zM32,23h1v1h-1zM33,23h1v1h-1zM34,23h1v1h-1zM37,23h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM18,24h1v1h-1zM19,24h1v1h-1zM21,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM26,24h1v1h-1zM29,24h1v1h-1zM30,24h1v1h-1zM31,24h1v1h-1zM34,24h1v1h-1zM35,24h1v1h-1zM4,25h1v1h-1zM6,25h1v1h-1zM9,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM18,25h1v1h-1zM20,25h1v1h-1zM23,25h1v1h-1zM26,25h1v1h-1zM27,25h1v1h-1zM28,25h1v1h-1zM29,25h1v1h-1zM30,25h1v1h-1zM31,25h1v1h-1zM32,25h1v1h-1zM34,25h1v1h-1zM35,25h1v1h-1zM36,25h1v1h-1zM37,25h1v1h-1zM4,26h1v1h-1zM6,26h1v1h-1zM7,26h1v1h-1zM10,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM20,26h1v1h-1zM21,26h1v1h-1zM25,26h1v1h-1zM27,26h1v1h-1zM29,26h1v1h-1zM32,26h1v1h-1zM33,26h1v1h-1zM34,26h1v1h-1zM35,26h1v1h-1zM37,26h1v1h-1zM39,26h1v1h-1zM4,27h1v1h-1zM7,27h1v1h-1zM9,27h1v1h-1zM12,27h1v1h-1zM15,27h1v1h-1zM16,27h1v1h-1zM18,27h1v1h-1zM21,27h1v1h-1zM22,27h1v1h-1zM25,27h1v1h-1zM26,27h1v1h-1zM30,27h1v1h-1zM32,27h1v1h-1zM33,27h1v1h-1zM34,27h1v1h-1zM36,27h1v1h-1zM37,27h1v1h-1zM38,27h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM11,28h1v1h-1zM12,28h1v1h-1zM14,28h1v1h-1zM15,28h1v1h-1zM19,28h1v1h-1zM22,28h1v1h-1zM23,28h1v1h-1zM26,28h1v1h-1zM28,28h1v1h-1zM29,28h1v1h-1zM30,28h1v1h-1zM31,28h1v1h-1zM34,28h1v1h-1zM35,28h1v1h-1zM5,29h1v1h-1zM9,29h1v1h-1zM10,29h1v1h-1zM11,29h1v1h-1zM12,29h1v1h-1zM15,29h1v1h-1zM16,29h1v1h-1zM17,29h1v1h-1zM19,29h1v1h-1zM20,29h1v1h-1zM21,29h1v1h-1zM23,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM27,29h1v1h-1zM29,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM34,29h1v1h-1zM6,30h1v1h-1zM7,30h1v1h-1zM10,30h1v1h-1zM14,30h1v1h-1zM20,30h1v1h-1zM21,30h1v1h-1zM24,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1zM31,30h1v1h-1zM34,30h1v1h-1zM35,30h1v1h-1zM37,30h1v1h-1zM3,31h1v1h-1zM4,31h1v1h-1zM9,31h1v1h-1zM10,31h1v1h-1zM13,31h1v1h-1zM14,31h1v1h-1zM15,31h1v1h-1zM17,31h1v1h-1zM18,31h1v1h-1zM20,31h1v1h-1zM22,31h1v1h-1zM23,31h1v1h-1zM24,31h1v1h-1zM25,31h1v1h-1zM26,31h1v1h-1zM27,31h1v1h-1zM29,31h1v1h-1zM31,31h1v1h-1zM32,31h1v1h-1zM33,31h1v1h-1zM34,31h1v1h-1zM35,31h1v1h-1zM37,31h1v1h-1zM39,31h1v1h-1zM11,32h1v1h-1zM16,32h1v1h-1zM17,32h1v1h-1zM18,32h1v1h-1zM19,32h1v1h-1zM20,32h1v1h-1zM26,32h1v1h-1zM29,32h1v1h-1zM31,32h1v1h-1zM35,32h1v1h-1zM38,32h1v1h-1zM3,33h1v1h-1zM4,33h1v1h-1zM5,33h1v1h-1zM6,33h1v1h-1zM7,33h1v1h-1zM8,33h1v1h-1zM9,33h1v1h-1zM11,33h1v1h-1zM12,33h1v1h-1zM13,33h1v1h-1zM14,33h1v1h-1zM15,33h1v1h-1zM18,33h1v1h-1zM21,33h1v1h-1zM23,33h1v1h-1zM24,33h1v1h-1zM25,33h1v1h-1zM26,33h1v1h-1zM27,33h1v1h-1zM29,33h1v1h-1zM31,33h1v1h-1zM33,33h1v1h-1zM35,33h1v1h-1zM38,33h1v1h-1zM3,34h1v1h-1zM9,34h1v1h-1zM12,34h1v1h-1zM13,34h1v1h-1zM18,34h1v1h-1zM19,34h1v1h-1zM22,34h1v1h-1zM23,34h1v1h-1zM24,34h1v1h-1zM30,34h1v1h-1zM31,34h1v1h-1zM35,34h1v1h-1zM36,34h1v1h-1zM37,34h1v1h-1zM39,34h1v1h-1zM3,35h1v1h-1zM5,35h1v1h-1zM6,35h1v1h-1zM7,35h1v1h-1zM9,35h1v1h-1zM11,35h1v1h-1zM12,35h1v1h-1zM14,35h1v1h-1zM17,35h1v1h-1zM19,35h1v1h-1zM23,35h1v1h-1zM27,35h1v1h-1zM31,35h1v1h-1zM32,35h1v1h-1zM33,35h1v1h-1zM34,35h1v1h-1zM35,35h1v1h-1zM36,35h1v1h-1zM37,35h1v1h-1zM39,35h1v1h-1zM3,36h1v1h-1zM5,36h1v1h-1zM6,36h1v1h-1zM7,36h1v1h-1zM9,36h1v1h-1zM14,36h1v1h-1zM17,36h1v1h-1zM21,36h1v1h-1zM22,36h1v1h-1zM25,36h1v1h-1zM26,36h1v1h-1zM29,36h1v1h-1zM30,36h1v1h-1zM32,36h1v1h-1zM33,36h1v1h-1zM34,36h1v1h-1zM36,36h1v1h-1zM37,36h1v1h-1zM39,36h1v1h-1zM3,37h1v1h-1zM5,37h1v1h-1zM6,37h1v1h-1zM7,37h1v1h-1zM9,37h1v1h-1zM13,37h1v1h-1zM14,37h1v1h-1zM15,37h1v1h-1zM17,37h1v1h-1zM18,37h1v1h-1zM20,37h1v1h-1zM21,37h1v1h-1zM22,37h1v1h-1zM24,37h1v1h-1zM26,37h1v1h-1zM27,37h1v1h-1zM28,37h1v1h-1zM29,37h1v1h-1zM30,37h1v1h-1zM33,37h1v1h-1zM3,38h1v1h-1zM9,38h1v1h-1zM13,38h1v1h-1zM17,38h1v1h-1zM18,38h1v1h-1zM19,38h1v1h-1zM20,38h1v1h-1zM22,38h1v1h-1zM23,38h1v1h-1zM24,38h1v1h-1zM35,38h1v1h-1zM37,38h1v1h-1zM38,38h1v1h-1zM3,39h1v1h-1zM4,39h1v1h-1zM5,39h1v1h-1zM6,39h1v1h-1zM7,39h1v1h-1zM8,39h1v1h-1zM9,39h1v1h-1zM11,39h1v1h-1zM12,39h1v1h-1zM13,39h1v1h-1zM14,39h1v1h-1zM20,39h1v1h-1zM23,39h1v1h-1zM24,39h1v1h-1zM26,39h1v1h-1zM27,39h1v1h-1zM30,39h1v1h-1zM32,39h1v1h-1zM33,39h1v1h-1zM34,39h1v1h-1zM37,39h1v1h-1zM38,39h1v1h-1zM39,39h1v1h-1z" fill="#1E293B"/></svg>
+          </a>
+          <p class="qr-caption">Scan with your phone camera to install SiloPDF on Google Play</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="how-to">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span>3-STEP OFFLINE WORKFLOW</span></div>
+          <h2>How SiloPDF Strips Hidden Metadata Automatically</h2>
+          <p>Works in Airplane Mode with zero cloud uploads, zero accounts, and 100% free processing.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card"><div class="step-num">1</div><h3>Pick Your PDF or Photo</h3><p>Open any PDF or image in SiloPDF—for compressing, resizing, watermarking, signing, or converting.</p></div>
+          <div class="step-card"><div class="step-num">2</div><h3>Edit 100% Locally</h3><p>SiloPDF processes your file on-device and strips hidden PDF author/XMP tags and photo EXIF/GPS coordinates automatically.</p></div>
+          <div class="step-card"><div class="step-num">3</div><h3>Share Clean from Downloads/SiloPDF</h3><p>Your sanitized file is saved directly to <code>Downloads/SiloPDF</code> with zero tracking or location leaks.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy-suite">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span>OFFLINE PRIVACY TOOLKIT</span></div>
+          <h2>Pair Metadata Stripping with Full Document Control</h2>
+          <p>Everything you need to lock down sensitive PDFs and photos before sending.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3>KYC Watermarks &amp; Encryption</h3>
+            <p>Stamp <code>FOR KYC ONLY</code> or <code>CONFIDENTIAL</code> watermarks and password-protect PDFs offline.</p>
+            <div class="spec-line"><a href="add-kyc-watermark-pdf-offline.html">Add KYC Watermark Offline &rarr;</a></div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y2="21" x2="10" y2="14"/></svg></div>
+            <h3>Exact-KB Compression</h3>
+            <p>Shrink PDFs and 300 DPI passport/visa photos to exact KB limits without cloud uploads.</p>
+            <div class="spec-line"><a href="compress-pdf-to-50kb.html">Compress PDF 50 KB &rarr;</a> &middot; <a href="passport-photo-50kb-300-dpi.html">Passport Photo 50 KB &rarr;</a></div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></div>
+            <h3>Sign &amp; 2-Up ID Cards</h3>
+            <p>Scan paper signatures with transparent ink or combine front-and-back IDs into one clean PDF page.</p>
+            <div class="spec-line"><a href="sign-pdf-paper-photo-transparent.html">Sign from Paper &rarr;</a> &middot; <a href="id-card-to-pdf-android.html">2-Up ID Card &rarr;</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span><span>FREQUENTLY ASKED QUESTIONS</span></div>
+          <h2>PDF &amp; Photo Metadata Removal Questions</h2>
+          <p>Answers about EXIF, GPS, and XMP metadata stripping offline on Android.</p>
+        </div>
+        <div class="faq-list">
+          <article class="faq-item"><h3>What hidden metadata does SiloPDF remove from PDFs and photos?</h3><p>SiloPDF automatically strips hidden PDF author tags, creator software info, and XMP metadata, as well as photo EXIF camera data and GPS location coordinates before saving.</p></article>
+          <article class="faq-item"><h3>Do I need an internet connection to strip metadata in SiloPDF?</h3><p>No. Metadata stripping happens 100% locally on your Android device—even in Airplane Mode—with zero cloud uploads and zero accounts.</p></article>
+          <article class="faq-item"><h3>When does SiloPDF strip metadata from my files?</h3><p>SiloPDF removes hidden metadata automatically whenever you process and save a PDF or photo—such as compressing, resizing, watermarking, signing, or converting IDs to PDF—before saving to Downloads/SiloPDF.</p></article>
+          <article class="faq-item"><h3>Can I also add KYC watermarks or password-protect my PDF?</h3><p>Yes. You can combine automatic metadata stripping with diagonal FOR KYC ONLY or CONFIDENTIAL watermarks, password encryption, and exact-KB compression offline.</p></article>
+          <article class="faq-item"><h3>Is SiloPDF free to use for metadata removal?</h3><p>Yes. SiloPDF is 100% free to use (ad-supported) with no subscriptions, no paywalls, and no sign-up required.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="download-banner">
+          <div class="download-copy">
+            <h2>Share Documents Without Leaking Hidden Metadata</h2>
+            <p>Install SiloPDF on Android—automatic EXIF/GPS &amp; XMP stripping, 100% offline.</p>
+            <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.purepdf.toolkit" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.76 1.76 0 0 1-.41-1.136V2.95c0-.43.153-.83.41-1.136zm11.24 11.243l2.633 2.633-11.09 6.322 8.457-8.955zm3.695-1.057c.94.536.94 1.464 0 2l-1.918 1.093-2.942-2.943 2.942-2.942 1.918 1.092zm-12.152-9.012l11.09 6.322-2.633 2.633-8.457-8.955z"/></svg>
+              <span class="btn-play-text"><span class="btn-play-kicker">Get it on</span><span class="btn-play-title">Google Play</span></span>
+            </a>
+          </div>
+          <div class="download-qr">
+            <a class="qr-frame-link" href="https://play.google.com/store/apps/details?id=com.purepdf.toolkit" target="_blank" rel="noopener noreferrer" aria-label="Open SiloPDF on Google Play">
+              <svg class="qr-svg qr-svg-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 43 43" shape-rendering="crispEdges" role="img" aria-label="QR code to install SiloPDF on Google Play"><rect width="43" height="43" fill="#FFFFFF"/><path d="M3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM11,3h1v1h-1zM13,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM19,3h1v1h-1zM21,3h1v1h-1zM22,3h1v1h-1zM25,3h1v1h-1zM27,3h1v1h-1zM30,3h1v1h-1zM31,3h1v1h-1zM33,3h1v1h-1zM34,3h1v1h-1zM35,3h1v1h-1zM36,3h1v1h-1zM37,3h1v1h-1zM38,3h1v1h-1zM39,3h1v1h-1zM3,4h1v1h-1zM9,4h1v1h-1zM12,4h1v1h-1zM14,4h1v1h-1zM20,4h1v1h-1zM21,4h1v1h-1zM23,4h1v1h-1zM24,4h1v1h-1zM33,4h1v1h-1zM39,4h1v1h-1zM3,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM9,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM15,5h1v1h-1zM16,5h1v1h-1zM17,5h1v1h-1zM20,5h1v1h-1zM21,5h1v1h-1zM22,5h1v1h-1zM23,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM29,5h1v1h-1zM33,5h1v1h-1zM35,5h1v1h-1zM36,5h1v1h-1zM37,5h1v1h-1zM39,5h1v1h-1zM3,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM11,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM17,6h1v1h-1zM18,6h1v1h-1zM19,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM29,6h1v1h-1zM31,6h1v1h-1zM33,6h1v1h-1zM35,6h1v1h-1zM36,6h1v1h-1zM37,6h1v1h-1zM39,6h1v1h-1zM3,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM9,7h1v1h-1zM11,7h1v1h-1zM12,7h1v1h-1zM15,7h1v1h-1zM16,7h1v1h-1zM17,7h1v1h-1zM21,7h1v1h-1zM24,7h1v1h-1zM25,7h1v1h-1zM26,7h1v1h-1zM28,7h1v1h-1zM29,7h1v1h-1zM30,7h1v1h-1zM31,7h1v1h-1zM33,7h1v1h-1zM35,7h1v1h-1zM36,7h1v1h-1zM37,7h1v1h-1zM39,7h1v1h-1zM3,8h1v1h-1zM9,8h1v1h-1zM11,8h1v1h-1zM12,8h1v1h-1zM13,8h1v1h-1zM14,8h1v1h-1zM15,8h1v1h-1zM17,8h1v1h-1zM18,8h1v1h-1zM19,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM23,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM28,8h1v1h-1zM31,8h1v1h-1zM33,8h1v1h-1zM39,8h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM11,9h1v1h-1zM13,9h1v1h-1zM15,9h1v1h-1zM17,9h1v1h-1zM19,9h1v1h-1zM21,9h1v1h-1zM23,9h1v1h-1zM25,9h1v1h-1zM27,9h1v1h-1zM29,9h1v1h-1zM31,9h1v1h-1zM33,9h1v1h-1zM34,9h1v1h-1zM35,9h1v1h-1zM36,9h1v1h-1zM37,9h1v1h-1zM38,9h1v1h-1zM39,9h1v1h-1zM11,10h1v1h-1zM12,10h1v1h-1zM13,10h1v1h-1zM14,10h1v1h-1zM15,10h1v1h-1zM16,10h1v1h-1zM20,10h1v1h-1zM21,10h1v1h-1zM25,10h1v1h-1zM27,10h1v1h-1zM3,11h1v1h-1zM7,11h1v1h-1zM9,11h1v1h-1zM10,11h1v1h-1zM11,11h1v1h-1zM14,11h1v1h-1zM15,11h1v1h-1zM18,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM25,11h1v1h-1zM26,11h1v1h-1zM27,11h1v1h-1zM30,11h1v1h-1zM32,11h1v1h-1zM33,11h1v1h-1zM34,11h1v1h-1zM35,11h1v1h-1zM36,11h1v1h-1zM39,11h1v1h-1zM3,12h1v1h-1zM5,12h1v1h-1zM7,12h1v1h-1zM8,12h1v1h-1zM10,12h1v1h-1zM11,12h1v1h-1zM13,12h1v1h-1zM14,12h1v1h-1zM16,12h1v1h-1zM19,12h1v1h-1zM20,12h1v1h-1zM22,12h1v1h-1zM23,12h1v1h-1zM28,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM32,12h1v1h-1zM35,12h1v1h-1zM36,12h1v1h-1zM38,12h1v1h-1zM3,13h1v1h-1zM5,13h1v1h-1zM6,13h1v1h-1zM9,13h1v1h-1zM10,13h1v1h-1zM11,13h1v1h-1zM12,13h1v1h-1zM14,13h1v1h-1zM16,13h1v1h-1zM17,13h1v1h-1zM19,13h1v1h-1zM21,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM28,13h1v1h-1zM29,13h1v1h-1zM30,13h1v1h-1zM31,13h1v1h-1zM32,13h1v1h-1zM36,13h1v1h-1zM37,13h1v1h-1zM3,14h1v1h-1zM5,14h1v1h-1zM7,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM13,14h1v1h-1zM15,14h1v1h-1zM17,14h1v1h-1zM20,14h1v1h-1zM21,14h1v1h-1zM24,14h1v1h-1zM25,14h1v1h-1zM27,14h1v1h-1zM29,14h1v1h-1zM32,14h1v1h-1zM36,14h1v1h-1zM37,14h1v1h-1zM38,14h1v1h-1zM3,15h1v1h-1zM7,15h1v1h-1zM8,15h1v1h-1zM9,15h1v1h-1zM10,15h1v1h-1zM13,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM16,15h1v1h-1zM17,15h1v1h-1zM18,15h1v1h-1zM19,15h1v1h-1zM20,15h1v1h-1zM22,15h1v1h-1zM24,15h1v1h-1zM25,15h1v1h-1zM26,15h1v1h-1zM27,15h1v1h-1zM32,15h1v1h-1zM33,15h1v1h-1zM36,15h1v1h-1zM37,15h1v1h-1zM38,15h1v1h-1zM39,15h1v1h-1zM3,16h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM12,16h1v1h-1zM13,16h1v1h-1zM14,16h1v1h-1zM16,16h1v1h-1zM18,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM26,16h1v1h-1zM27,16h1v1h-1zM29,16h1v1h-1zM30,16h1v1h-1zM31,16h1v1h-1zM35,16h1v1h-1zM36,16h1v1h-1zM3,17h1v1h-1zM4,17h1v1h-1zM6,17h1v1h-1zM9,17h1v1h-1zM10,17h1v1h-1zM12,17h1v1h-1zM13,17h1v1h-1zM16,17h1v1h-1zM18,17h1v1h-1zM19,17h1v1h-1zM21,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM28,17h1v1h-1zM29,17h1v1h-1zM30,17h1v1h-1zM34,17h1v1h-1zM35,17h1v1h-1zM36,17h1v1h-1zM37,17h1v1h-1zM3,18h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM16,18h1v1h-1zM18,18h1v1h-1zM24,18h1v1h-1zM26,18h1v1h-1zM27,18h1v1h-1zM29,18h1v1h-1zM34,18h1v1h-1zM35,18h1v1h-1zM37,18h1v1h-1zM3,19h1v1h-1zM7,19h1v1h-1zM9,19h1v1h-1zM11,19h1v1h-1zM13,19h1v1h-1zM14,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM17,19h1v1h-1zM18,19h1v1h-1zM19,19h1v1h-1zM22,19h1v1h-1zM23,19h1v1h-1zM26,19h1v1h-1zM27,19h1v1h-1zM32,19h1v1h-1zM33,19h1v1h-1zM36,19h1v1h-1zM37,19h1v1h-1zM3,20h1v1h-1zM5,20h1v1h-1zM8,20h1v1h-1zM10,20h1v1h-1zM12,20h1v1h-1zM15,20h1v1h-1zM16,20h1v1h-1zM17,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM24,20h1v1h-1zM25,20h1v1h-1zM27,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM31,20h1v1h-1zM32,20h1v1h-1zM35,20h1v1h-1zM36,20h1v1h-1zM37,20h1v1h-1zM38,20h1v1h-1zM4,21h1v1h-1zM5,21h1v1h-1zM6,21h1v1h-1zM7,21h1v1h-1zM9,21h1v1h-1zM10,21h1v1h-1zM11,21h1v1h-1zM12,21h1v1h-1zM15,21h1v1h-1zM18,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM22,21h1v1h-1zM26,21h1v1h-1zM29,21h1v1h-1zM30,21h1v1h-1zM31,21h1v1h-1zM33,21h1v1h-1zM35,21h1v1h-1zM37,21h1v1h-1zM4,22h1v1h-1zM10,22h1v1h-1zM12,22h1v1h-1zM13,22h1v1h-1zM14,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM24,22h1v1h-1zM26,22h1v1h-1zM27,22h1v1h-1zM30,22h1v1h-1zM32,22h1v1h-1zM34,22h1v1h-1zM35,22h1v1h-1zM37,22h1v1h-1zM38,22h1v1h-1zM3,23h1v1h-1zM4,23h1v1h-1zM5,23h1v1h-1zM6,23h1v1h-1zM7,23h1v1h-1zM9,23h1v1h-1zM10,23h1v1h-1zM13,23h1v1h-1zM14,23h1v1h-1zM20,23h1v1h-1zM24,23h1v1h-1zM25,23h1v1h-1zM27,23h1v1h-1zM32,23h1v1h-1zM33,23h1v1h-1zM34,23h1v1h-1zM37,23h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM18,24h1v1h-1zM19,24h1v1h-1zM21,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM26,24h1v1h-1zM29,24h1v1h-1zM30,24h1v1h-1zM31,24h1v1h-1zM34,24h1v1h-1zM35,24h1v1h-1zM4,25h1v1h-1zM6,25h1v1h-1zM9,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM18,25h1v1h-1zM20,25h1v1h-1zM23,25h1v1h-1zM26,25h1v1h-1zM27,25h1v1h-1zM28,25h1v1h-1zM29,25h1v1h-1zM30,25h1v1h-1zM31,25h1v1h-1zM32,25h1v1h-1zM34,25h1v1h-1zM35,25h1v1h-1zM36,25h1v1h-1zM37,25h1v1h-1zM4,26h1v1h-1zM6,26h1v1h-1zM7,26h1v1h-1zM10,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM20,26h1v1h-1zM21,26h1v1h-1zM25,26h1v1h-1zM27,26h1v1h-1zM29,26h1v1h-1zM32,26h1v1h-1zM33,26h1v1h-1zM34,26h1v1h-1zM35,26h1v1h-1zM37,26h1v1h-1zM39,26h1v1h-1zM4,27h1v1h-1zM7,27h1v1h-1zM9,27h1v1h-1zM12,27h1v1h-1zM15,27h1v1h-1zM16,27h1v1h-1zM18,27h1v1h-1zM21,27h1v1h-1zM22,27h1v1h-1zM25,27h1v1h-1zM26,27h1v1h-1zM30,27h1v1h-1zM32,27h1v1h-1zM33,27h1v1h-1zM34,27h1v1h-1zM36,27h1v1h-1zM37,27h1v1h-1zM38,27h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM11,28h1v1h-1zM12,28h1v1h-1zM14,28h1v1h-1zM15,28h1v1h-1zM19,28h1v1h-1zM22,28h1v1h-1zM23,28h1v1h-1zM26,28h1v1h-1zM28,28h1v1h-1zM29,28h1v1h-1zM30,28h1v1h-1zM31,28h1v1h-1zM34,28h1v1h-1zM35,28h1v1h-1zM5,29h1v1h-1zM9,29h1v1h-1zM10,29h1v1h-1zM11,29h1v1h-1zM12,29h1v1h-1zM15,29h1v1h-1zM16,29h1v1h-1zM17,29h1v1h-1zM19,29h1v1h-1zM20,29h1v1h-1zM21,29h1v1h-1zM23,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM27,29h1v1h-1zM29,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM34,29h1v1h-1zM6,30h1v1h-1zM7,30h1v1h-1zM10,30h1v1h-1zM14,30h1v1h-1zM20,30h1v1h-1zM21,30h1v1h-1zM24,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1zM31,30h1v1h-1zM34,30h1v1h-1zM35,30h1v1h-1zM37,30h1v1h-1zM3,31h1v1h-1zM4,31h1v1h-1zM9,31h1v1h-1zM10,31h1v1h-1zM13,31h1v1h-1zM14,31h1v1h-1zM15,31h1v1h-1zM17,31h1v1h-1zM18,31h1v1h-1zM20,31h1v1h-1zM22,31h1v1h-1zM23,31h1v1h-1zM24,31h1v1h-1zM25,31h1v1h-1zM26,31h1v1h-1zM27,31h1v1h-1zM29,31h1v1h-1zM31,31h1v1h-1zM32,31h1v1h-1zM33,31h1v1h-1zM34,31h1v1h-1zM35,31h1v1h-1zM37,31h1v1h-1zM39,31h1v1h-1zM11,32h1v1h-1zM16,32h1v1h-1zM17,32h1v1h-1zM18,32h1v1h-1zM19,32h1v1h-1zM20,32h1v1h-1zM26,32h1v1h-1zM29,32h1v1h-1zM31,32h1v1h-1zM35,32h1v1h-1zM38,32h1v1h-1zM3,33h1v1h-1zM4,33h1v1h-1zM5,33h1v1h-1zM6,33h1v1h-1zM7,33h1v1h-1zM8,33h1v1h-1zM9,33h1v1h-1zM11,33h1v1h-1zM12,33h1v1h-1zM13,33h1v1h-1zM14,33h1v1h-1zM15,33h1v1h-1zM18,33h1v1h-1zM21,33h1v1h-1zM23,33h1v1h-1zM24,33h1v1h-1zM25,33h1v1h-1zM26,33h1v1h-1zM27,33h1v1h-1zM29,33h1v1h-1zM31,33h1v1h-1zM33,33h1v1h-1zM35,33h1v1h-1zM38,33h1v1h-1zM3,34h1v1h-1zM9,34h1v1h-1zM12,34h1v1h-1zM13,34h1v1h-1zM18,34h1v1h-1zM19,34h1v1h-1zM22,34h1v1h-1zM23,34h1v1h-1zM24,34h1v1h-1zM30,34h1v1h-1zM31,34h1v1h-1zM35,34h1v1h-1zM36,34h1v1h-1zM37,34h1v1h-1zM39,34h1v1h-1zM3,35h1v1h-1zM5,35h1v1h-1zM6,35h1v1h-1zM7,35h1v1h-1zM9,35h1v1h-1zM11,35h1v1h-1zM12,35h1v1h-1zM14,35h1v1h-1zM17,35h1v1h-1zM19,35h1v1h-1zM23,35h1v1h-1zM27,35h1v1h-1zM31,35h1v1h-1zM32,35h1v1h-1zM33,35h1v1h-1zM34,35h1v1h-1zM35,35h1v1h-1zM36,35h1v1h-1zM37,35h1v1h-1zM39,35h1v1h-1zM3,36h1v1h-1zM5,36h1v1h-1zM6,36h1v1h-1zM7,36h1v1h-1zM9,36h1v1h-1zM14,36h1v1h-1zM17,36h1v1h-1zM21,36h1v1h-1zM22,36h1v1h-1zM25,36h1v1h-1zM26,36h1v1h-1zM29,36h1v1h-1zM30,36h1v1h-1zM32,36h1v1h-1zM33,36h1v1h-1zM34,36h1v1h-1zM36,36h1v1h-1zM37,36h1v1h-1zM39,36h1v1h-1zM3,37h1v1h-1zM5,37h1v1h-1zM6,37h1v1h-1zM7,37h1v1h-1zM9,37h1v1h-1zM13,37h1v1h-1zM14,37h1v1h-1zM15,37h1v1h-1zM17,37h1v1h-1zM18,37h1v1h-1zM20,37h1v1h-1zM21,37h1v1h-1zM22,37h1v1h-1zM24,37h1v1h-1zM26,37h1v1h-1zM27,37h1v1h-1zM28,37h1v1h-1zM29,37h1v1h-1zM30,37h1v1h-1zM33,37h1v1h-1zM3,38h1v1h-1zM9,38h1v1h-1zM13,38h1v1h-1zM17,38h1v1h-1zM18,38h1v1h-1zM19,38h1v1h-1zM20,38h1v1h-1zM22,38h1v1h-1zM23,38h1v1h-1zM24,38h1v1h-1zM35,38h1v1h-1zM37,38h1v1h-1zM38,38h1v1h-1zM3,39h1v1h-1zM4,39h1v1h-1zM5,39h1v1h-1zM6,39h1v1h-1zM7,39h1v1h-1zM8,39h1v1h-1zM9,39h1v1h-1zM11,39h1v1h-1zM12,39h1v1h-1zM13,39h1v1h-1zM14,39h1v1h-1zM20,39h1v1h-1zM23,39h1v1h-1zM24,39h1v1h-1zM26,39h1v1h-1zM27,39h1v1h-1zM30,39h1v1h-1zM32,39h1v1h-1zM33,39h1v1h-1zM34,39h1v1h-1zM37,39h1v1h-1zM38,39h1v1h-1zM39,39h1v1h-1z" fill="#1E293B"/></svg>
+          </a>
+          <p class="qr-caption">Scan with your phone camera to install SiloPDF on Google Play</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-guides" aria-label="Related Offline Guides">
+      <span class="footer-guides-label">All Offline Guides</span>
+      <a href="compress-pdf-to-50kb.html">Compress PDF 50 KB</a>
+      <a href="passport-photo-50kb-300-dpi.html">Passport Photo 50 KB</a>
+      <a href="exam-photo-signature-resizer.html">Exam &amp; PAN Photo 20–50 KB</a>
+      <a href="us-visa-photo-resizer-android.html">US Visa Photo 240 KB</a>
+      <a href="id-card-to-pdf-android.html">2-Up ID Card to PDF</a>
+      <a href="sign-pdf-paper-photo-transparent.html">Sign PDF from Paper</a>
+      <a href="add-kyc-watermark-pdf-offline.html">KYC Watermark</a>
+      <a href="offline-pdf-reader-android.html">Offline PDF Reader</a>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 SiloPDF &middot; Biman Ghosh</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="https://play.google.com/store/apps/details?id=com.purepdf.toolkit" target="_blank" rel="noopener noreferrer">Google Play</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
