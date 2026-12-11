@@ -3,9 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SiloPDF — Your Complete Offline PDF &amp; Photo Toolkit</title>
-  <meta name="description" content="Compress PDFs &amp; passport photos to exact KB limits, read, sign, watermark, merge, split, and password-protect files—100% offline on your Android phone. Zero cloud uploads. Zero accounts." />
+  <title>SiloPDF — Offline Android PDF &amp; Photo Compressor to KB</title>
+  <meta name="description" content="Compress PDFs &amp; passport photos to exact KB, sign, watermark &amp; merge 100% offline on Android. Zero cloud uploads, zero accounts, free app." />
+  <link rel="canonical" href="https://silopdf.app/" />
+  <meta property="og:title" content="SiloPDF — Offline Android PDF &amp; Photo Compressor to KB" />
+  <meta property="og:description" content="Compress PDFs &amp; passport photos to exact KB, sign, watermark &amp; merge 100% offline on Android. Zero cloud uploads, zero accounts, free app." />
+  <meta property="og:url" content="https://silopdf.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SiloPDF" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SiloPDF — Offline Android PDF &amp; Photo Compressor to KB" />
+  <meta name="twitter:description" content="Compress PDFs &amp; passport photos to exact KB, sign, watermark &amp; merge 100% offline on Android. Zero cloud uploads, zero accounts, free app." />
   <meta name="theme-color" content="#1E40AF" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "SiloPDF",
+        "operatingSystem": "Android",
+        "applicationCategory": "UtilitiesApplication",
+        "url": "https://silopdf.app/",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.purepdf.toolkit",
+        "description": "100% offline Android PDF and photo toolkit to compress PDFs and passport photos to exact KB limits, read, sign, watermark, merge, split, and password-protect files with zero cloud uploads.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does SiloPDF work 100% offline in Airplane Mode?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every tool in SiloPDF runs natively on your Android device with zero cloud uploads and zero server-side processing. You can compress, sign, watermark, merge, and protect files even in Airplane Mode."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I compress a PDF to an exact KB limit like 20 KB, 50 KB, 100 KB, or 200 KB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open Compress PDF in SiloPDF, pick your file, and choose a target preset (20 KB, 50 KB, 100 KB, 200 KB, or a custom KB limit) with Light, Balanced, or Extreme compression. You get a live before-and-after size comparison for exam, visa, and government portals."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can SiloPDF resize passport and exam photos to exact KB at 300 DPI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Photo Compress & Resize includes interactive crop and zoom with 1-tap 300 DPI presets for Passport (35×45 mm), Stamp (20×25 mm), PAN / Exam (25×35 mm), US Visa (2×2 in), and Signatures, keeping the output strictly within your chosen KB cap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is SiloPDF free to use, and does it require an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SiloPDF is 100% free to use (ad-supported) with no subscriptions, no paywalls, and no account or sign-up required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I sign PDFs, add KYC watermarks, and remove hidden metadata offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can sign PDFs by drawing, scanning a paper signature with automatic background removal, or typing in 5 handwriting styles, stamp diagonal KYC watermarks (such as FOR KYC ONLY or CONFIDENTIAL), and SiloPDF automatically strips author tags, XMP data, and photo EXIF/GPS coordinates before saving to Downloads/SiloPDF."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='26' fill='%231E40AF'/%3E%3Cpath fill='%233B82F6' d='M28,44 A26,26 0 0,1 80,44 L80,82 Q80,88 74,88 L34,88 Q28,88 28,82 Z'/%3E%3Cpath fill='none' stroke='%2393C5FD' stroke-width='3.2' stroke-linecap='round' d='M35,43 A19,19 0 0,1 73,43'/%3E%3Cpath fill='%23FFFFFF' d='M40,40 L60,40 L71,51 L71,79 Q71,82 68,82 L40,82 Q37,82 37,79 L37,43 Q37,40 40,40 Z'/%3E%3Cpath fill='%2393C5FD' d='M60,40 L60,49 Q60,51 62,51 L71,51 Z'/%3E%3Crect x='43' y='57' width='22' height='3.6' rx='1.8' fill='%2393C5FD'/%3E%3Crect x='43' y='65' width='16' height='3.6' rx='1.8' fill='%233B82F6'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -467,6 +542,37 @@
       color: var(--muted);
     }
 
+    /* FAQ Section */
+    .faq-list {
+      display: grid;
+      gap: 14px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .faq-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--slate-body);
+      line-height: 1.6;
+    }
+
     /* Bottom Download Banner */
     .download-banner {
       background: var(--surface);
@@ -571,6 +677,7 @@
       <div class="nav-links">
         <a class="nav-link" href="#features">Tools</a>
         <a class="nav-link" href="#how-it-works">How It Works</a>
+        <a class="nav-link" href="#faq">FAQ</a>
         <a class="nav-link" href="privacy-policy.html">Privacy Policy</a>
       </div>
       <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.purepdf.toolkit" target="_blank" rel="noopener noreferrer">
@@ -816,6 +923,42 @@
             <h3>Saved Straight to Downloads/SiloPDF</h3>
             <p>Every finished PDF or photo saves directly into <code>Downloads/SiloPDF</code> with hidden metadata stripped.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">
+            <span class="eyebrow-mark" aria-hidden="true"></span>
+            <span>FREQUENTLY ASKED QUESTIONS</span>
+          </div>
+          <h2>Common Questions About SiloPDF</h2>
+          <p>Everything you need to know about offline compression, 300 DPI photo presets, and document privacy.</p>
+        </div>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>Does SiloPDF work 100% offline in Airplane Mode?</h3>
+            <p>Yes. Every tool in SiloPDF runs natively on your Android device with zero cloud uploads and zero server-side processing. You can compress, sign, watermark, merge, and protect files even in Airplane Mode.</p>
+          </article>
+          <article class="faq-item">
+            <h3>How do I compress a PDF to an exact KB limit like 20 KB, 50 KB, 100 KB, or 200 KB?</h3>
+            <p>Open Compress PDF in SiloPDF, pick your file, and choose a target preset (20 KB, 50 KB, 100 KB, 200 KB, or a custom KB limit) with Light, Balanced, or Extreme compression. You get a live before-and-after size comparison for exam, visa, and government portals.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Can SiloPDF resize passport and exam photos to exact KB at 300 DPI?</h3>
+            <p>Yes. Photo Compress &amp; Resize includes interactive crop and zoom with 1-tap 300 DPI presets for Passport (35&times;45 mm), Stamp (20&times;25 mm), PAN / Exam (25&times;35 mm), US Visa (2&times;2 in), and Signatures, keeping the output strictly within your chosen KB cap.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Is SiloPDF free to use, and does it require an account?</h3>
+            <p>SiloPDF is 100% free to use (ad-supported) with no subscriptions, no paywalls, and no account or sign-up required.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Can I sign PDFs, add KYC watermarks, and remove hidden metadata offline?</h3>
+            <p>Yes. You can sign PDFs by drawing, scanning a paper signature with automatic background removal, or typing in 5 handwriting styles, stamp diagonal KYC watermarks (such as FOR KYC ONLY or CONFIDENTIAL), and SiloPDF automatically strips author tags, XMP data, and photo EXIF/GPS coordinates before saving to Downloads/SiloPDF.</p>
+          </article>
         </div>
       </div>
     </section>
