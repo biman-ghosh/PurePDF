@@ -616,15 +616,48 @@
     /* Footer */
     footer {
       margin-top: 48px;
-      padding: 24px 0 40px;
+      padding: 28px 0 40px;
       border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-guides {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-guides-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .footer-guides a {
+      color: var(--sapphire);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-guides a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 13.5px;
-      color: var(--muted);
     }
 
     .footer-links {
@@ -992,10 +1025,16 @@
   </main>
 
   <footer class="container">
-    <span>&copy; 2026 SiloPDF &middot; Biman Ghosh</span>
-    <div class="footer-links">
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="https://play.google.com/store/apps/details?id=com.purepdf.toolkit" target="_blank" rel="noopener noreferrer">Google Play</a>
+    <div class="footer-guides" aria-label="Popular Guides and Tools">
+      <span class="footer-guides-label">Popular Guides &amp; Tools</span>
+      <a href="compress-pdf-to-50kb.html">Compress PDF to 50 KB Offline on Android</a>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 SiloPDF &middot; Biman Ghosh</span>
+      <div class="footer-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="https://play.google.com/store/apps/details?id=com.purepdf.toolkit" target="_blank" rel="noopener noreferrer">Google Play</a>
+      </div>
     </div>
   </footer>
 </body>
