@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — SiloPDF</title>
-  <meta name="description" content="SiloPDF Privacy Policy: 100% on-device PDF &amp; photo processing, optional Firebase Invite &amp; Earn referral disclosure, Google AdMob, and local data control." />
+  <meta name="description" content="SiloPDF Privacy Policy: 100% on-device PDF &amp; photo processing, temporary decryption cleanup, text markup &amp; redaction, metadata stripping, AdMob, and optional Firebase Invite &amp; Earn." />
   <link rel="canonical" href="https://silopdf.app/privacy-policy.html" />
   <meta property="og:title" content="Privacy Policy — SiloPDF" />
-  <meta property="og:description" content="SiloPDF Privacy Policy: 100% on-device PDF &amp; photo processing, optional Firebase Invite &amp; Earn referral disclosure, Google AdMob, and local data control." />
+  <meta property="og:description" content="SiloPDF Privacy Policy: 100% on-device PDF &amp; photo processing, temporary decryption cleanup, text markup &amp; redaction, metadata stripping, AdMob, and optional Firebase Invite &amp; Earn." />
   <meta property="og:url" content="https://silopdf.app/privacy-policy.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SiloPDF" />
@@ -359,7 +359,7 @@
       </div>
       <h1>Privacy Policy — SiloPDF</h1>
       <div class="policy-meta">
-        <span><strong>Effective Date / Last Updated:</strong> December 15, 2026</span>
+        <span><strong>Effective Date / Last Updated:</strong> December 16, 2026</span>
         <span><strong>Developer:</strong> Biman Ghosh</span>
         <span><strong>Contact:</strong> <a href="mailto:appsbybiman@gmail.com">appsbybiman@gmail.com</a></span>
       </div>
@@ -369,24 +369,29 @@
       </div>
 
       <p>
-        SiloPDF ("SiloPDF — Offline PDF Toolkit") is designed with an offline-first, privacy-first architecture. This Privacy Policy explains how information is handled when you use the SiloPDF Android application.
+        SiloPDF ("SiloPDF — Offline PDF Toolkit", package <code>com.purepdf.toolkit</code>) is designed with an offline-first, privacy-first architecture. This Privacy Policy explains how information is handled when you use the SiloPDF Android application and visit <code>silopdf.app</code>.
       </p>
 
       <section class="policy-section">
-        <h2>1. 100% On-Device Document Processing</h2>
+        <h2>1. 100% On-Device Document Processing &amp; Temporary Decryption Cleanup</h2>
         <p>
-          All PDF viewing, in-document text searching, text extraction, exact-KB PDF compression, 300 DPI photo cropping &amp; resizing, electronic signing (drawing, paper signature scanning, and handwriting styles), diagonal watermarking, merging, splitting, page organizing &amp; rotating, page numbering, password protection &amp; unlocking, and automatic metadata/EXIF/GPS stripping execute <strong>100% locally on your Android device</strong>.
+          All PDF viewing, in-document text searching, text extraction, exact-KB PDF compression, 300 DPI photo cropping &amp; resizing, electronic signing (drawing, paper signature scanning, and handwriting styles), diagonal watermarking, merging, splitting, page organizing &amp; rotating, page numbering, drag-to-select text markup, redaction, password protection &amp; unlocking, and metadata/EXIF/GPS stripping execute <strong>100% locally on your Android device</strong>.
         </p>
-        <p>
-          Exported files are saved directly to your device's <code>Downloads/SiloPDF</code> or <code>Pictures/SiloPDF</code> folders. SiloPDF requires no user account, maintains no cloud document storage, and never sends your files or passwords off your phone.
-        </p>
+        <ul>
+          <li>
+            <strong>Temporary Decryption Cleanup:</strong> When you open a password-protected PDF in the SiloPDF viewer, the file is decrypted strictly locally into temporary app cache memory/files solely for on-device rendering. These temporary decrypted files are automatically deleted when you close or switch documents, exit the viewer, or when decryption fails.
+          </li>
+          <li>
+            <strong>Local Export Destinations:</strong> Exported PDFs and images are saved directly to your device's local storage in <code>Downloads/SiloPDF</code> or <code>Pictures/SiloPDF</code>. SiloPDF requires no user account, maintains no cloud document storage, and never sends your files or passwords off your phone.
+          </li>
+        </ul>
         <h3>App Permissions</h3>
         <ul>
           <li>
             <strong>File Picker &amp; Storage Access Framework (SAF):</strong> Used solely when you explicitly select PDFs or images to process or choose a destination folder to save exported files. SiloPDF never scans your device storage in the background.
           </li>
           <li>
-            <strong>Internet &amp; Network State:</strong> Used exclusively to load Google AdMob ads (and optional Invite &amp; Earn referral verification) when your device is online. All PDF and image processing features work 100% offline.
+            <strong>Internet &amp; Network State:</strong> Used exclusively to load Google AdMob ads (and optional Invite &amp; Earn referral verification or Google Play services) when your device is online. All PDF and image processing features work 100% offline.
           </li>
           <li>
             <strong>Camera (Optional):</strong> Requested only when you choose to capture a paper signature or photo directly inside the app; captured images remain strictly on-device.
@@ -395,49 +400,72 @@
       </section>
 
       <section class="policy-section">
-        <h2>2. Optional Referral Program (Invite &amp; Earn) — Firebase Firestore &amp; App Check</h2>
+        <h2>2. Drag-to-Select Text Markup, Redaction &amp; User Responsibility</h2>
         <p>
-          If—and only if—you choose to participate in the optional <strong>Invite &amp; Earn</strong> referral program, SiloPDF connects to <strong>Google Firebase Cloud Firestore</strong> and <strong>Firebase App Check (Google Play Integrity)</strong> solely to:
+          SiloPDF's PDF Editor lets you add text and apply drag-to-select text markups—including <strong>Highlight</strong>, <strong>Underline</strong>, <strong>Strikethrough</strong>, <strong>Squiggle</strong>, and <strong>Cover / Redact</strong>—entirely offline on your device.
         </p>
         <ul>
-          <li>Generate a random referral code (e.g., <code>SILO-XXXXXX</code>).</li>
-          <li>Verify legitimate app installs and prevent automated abuse via Google Play Integrity.</li>
-          <li>Prevent duplicate referral claims using a <strong>one-way SHA-256 cryptographic hash</strong> of your device identifier.</li>
-          <li>Credit <code>+5</code> universal ad-free tool credits to both the referrer and the invited friend.</li>
+          <li>
+            <strong>Authorization &amp; Responsibility:</strong> Before exporting edited or redacted documents, SiloPDF prompts you to confirm that you own the document or have legal authorization to modify or redact it. You remain solely responsible for how your exported files are reviewed, used, or shared.
+          </li>
+          <li>
+            <strong>Visual Redaction Clarification:</strong> Covering or redacting text applies opaque visual masks over the selected areas on the locally rendered/exported output rather than performing external server-side processing. Always verify exported files before sharing sensitive documents.
+          </li>
         </ul>
-        <p>
-          No documents, filenames, email addresses, contacts, or personal profile data are ever collected or linked to your referral code.
-        </p>
       </section>
 
       <section class="policy-section">
-        <h2>3. Advertising (Google AdMob) &amp; Play Install Referrer</h2>
+        <h2>3. PDF Metadata &amp; Metadata Stripping</h2>
         <ul>
           <li>
-            <strong>Google AdMob:</strong> Used to display optional native inline ads and user-initiated rewarded ads in this 100% free, ad-supported app (no subscriptions or in-app purchases). Google's SDK may collect the Android Advertising ID, IP address, coarse location inferred from IP, app interactions, and crash/performance diagnostics for ad serving, analytics, and fraud prevention in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>. Users in the EEA/UK can manage their ad consent choices at any time through the in-app consent prompt or Android device settings.
+            <strong>Non-Sensitive Export Metadata:</strong> When exporting a modified PDF without stripping metadata, SiloPDF updates only non-sensitive document-level producer/modification fields (setting the PDF producer to <code>SiloPDF</code> and updating the local modification timestamp). No personal user data, account IDs, or device identifiers are written into your PDFs or uploaded.
+          </li>
+          <li>
+            <strong>Metadata Stripping:</strong> When metadata stripping is enabled, SiloPDF removes hidden PDF document information fields, catalog XMP metadata, and photo EXIF/GPS location tags locally on-device before saving.
+          </li>
+        </ul>
+      </section>
+
+      <section class="policy-section">
+        <h2>4. Ads, Credits, Referrals &amp; Non-Document Services</h2>
+        <p>
+          While your documents never leave your device, SiloPDF integrates the following non-document services for ad support, optional referral rewards, and Google Play distribution:
+        </p>
+        <ul>
+          <li>
+            <strong>Google AdMob &amp; Ad-Credit Flows:</strong> Used to display optional native inline ads and user-initiated rewarded ads (including "View Ad to unlock" / tool-credit flows). Google's SDK may collect the Android Advertising ID, IP address, coarse location inferred from IP, app interactions, and crash/performance diagnostics for ad serving, analytics, and fraud prevention in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>. Users in the EEA/UK can manage ad consent choices at any time via the in-app consent prompt or Android device settings.
+          </li>
+          <li>
+            <strong>Optional Referral Program (Invite &amp; Earn) — Firebase Firestore &amp; App Check:</strong> If—and only if—you choose to participate in the optional <strong>Invite &amp; Earn</strong> referral program, SiloPDF connects to <strong>Google Firebase Cloud Firestore</strong> and <strong>Firebase App Check (Google Play Integrity)</strong> solely to generate a random referral code (e.g., <code>SILO-XXXXXX</code>), verify legitimate app installs, prevent duplicate claims using a <strong>one-way SHA-256 cryptographic hash</strong> of your device identifier, and grant universal ad-free tool credits. No documents, filenames, email addresses, contacts, or personal profiles are collected or linked.
           </li>
           <li>
             <strong>Google Play Install Referrer API:</strong> Used once on first launch solely to detect an optional referral code parameter when you install SiloPDF via a friend's invite link.
           </li>
+          <li>
+            <strong>Google Play Billing (Where Applicable):</strong> SiloPDF is currently offered as a free, ad-supported app with ad-credit unlocks (and no active in-app purchases in the current release). Where an optional one-time non-consumable <code>lifetime_pro</code> upgrade is enabled on Google Play, purchases and restores are processed securely by Google Play; SiloPDF never collects or stores payment card details.
+          </li>
+          <li>
+            <strong>Website Hosting (<code>silopdf.app</code>):</strong> The SiloPDF informational website is hosted as static pages on GitHub Pages without first-party tracking cookies, user accounts, or web analytics trackers.
+          </li>
         </ul>
       </section>
 
       <section class="policy-section">
-        <h2>4. Data Retention &amp; Deletion</h2>
+        <h2>5. Data Retention &amp; Deletion</h2>
         <p>
           SiloPDF stores no personal profiles or document data on external servers. Local app preferences, Silo Passport offline milestones, saved signatures, and exported files reside on your device. You can clear all local app data anytime via <strong>Android Settings &gt; Apps &gt; SiloPDF &gt; Storage</strong> or by uninstalling the app, and you can reset or delete your Android Advertising ID under <strong>Settings &gt; Google &gt; Ads</strong>.
         </p>
       </section>
 
       <section class="policy-section">
-        <h2>5. Children's Privacy</h2>
+        <h2>6. Children's Privacy</h2>
         <p>
           SiloPDF is intended for users aged <strong>13 and over</strong>, is not directed at children under the age of 13, and does not knowingly collect personal information or advertising identifiers from children under 13.
         </p>
       </section>
 
       <section class="policy-section">
-        <h2>6. Policy Updates &amp; Contact</h2>
+        <h2>7. Policy Updates &amp; Contact</h2>
         <p>
           We may update this Privacy Policy from time to time to reflect app improvements or legal requirements; any updates will be posted on this page with an updated Effective Date. If you have questions about this Privacy Policy, please contact Biman Ghosh at <a href="mailto:appsbybiman@gmail.com">appsbybiman@gmail.com</a>.
         </p>
